@@ -1,7 +1,8 @@
-name: Portly
+name: Pruebas de compilación
 on:
   push:
     branches: [main]
+    paths-ignore: [VERSION, README.md, sign.sh, .github/workflows/release.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,9 +21,10 @@ jobs:
       - run: pip install pyinstaller pillow
       - run: python icon.py
       - run: pyinstaller --onefile --name Portly --icon icon.ico --add-data "web:web" portly.py
-      - uses: actions/upload-artifact@v7
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
         with:
-          name: Portly-${{ runner.os }}
+          name: SOLO-PARA-FIRMA-${{ runner.os }}
           path: dist/*
   android:
     runs-on: ubuntu-latest
@@ -39,8 +41,9 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: mkdir -p src/main/python && cp portly.py src/main/python/ && python bundle.py && gradle assembleRelease
-      - uses: actions/upload-artifact@v7
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
         with:
-          name: Portly-APK-sin-firmar
+          name: SOLO-PARA-FIRMA-Android
           path: |
             build/outputs/apk/release/*.apk

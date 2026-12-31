@@ -30,7 +30,7 @@ Termux abre la interfaz en el navegador y usa su propia carpeta de proyectos, se
 
 ## Compilar y actualizar
 
-Actions ejecuta pruebas y genera binarios **sin firmar**. El APK requiere firma antes de instalar. Para Android usa el mismo applicationId app.portly, la clave original y un versionCode superior. El flujo toma el número de ejecución. Para Windows cierra Portly y reemplaza el EXE. Actualización manual. Mantén el almacén PKCS12 y la contraseña fuera del repositorio. Usa el script de firma en Linux con Android Build Tools, osslsigncode y OpenSSL. Pasa las rutas absolutas en los argumentos siguientes. El directorio de entrada debe contener Portly, Portly.exe y Portly-release-unsigned.apk, descargados del mismo flujo.
+La compilación normal solo ejecuta pruebas y compila. El flujo manual de compilación genera archivos intermedios para el responsable de firma. Instala únicamente desde Releases o Descargas firmadas. Tras firmar, guarda los seis archivos de distribución en la rama downloads, dentro del directorio de versión. Crea la versión de GitHub con su etiqueta y actualiza VERSION en main para verificar y publicar. Para Android usa el mismo applicationId app.portly, la clave original y un versionCode superior. El flujo toma el número de ejecución. Para Windows cierra Portly y reemplaza el EXE. Actualización manual. Mantén el almacén PKCS12 y la contraseña fuera del repositorio. Usa el script de firma en Linux con Android Build Tools, osslsigncode y OpenSSL. Pasa las rutas absolutas en los argumentos siguientes. El directorio de entrada debe contener Portly, Portly.exe y Portly-release-unsigned.apk, descargados del mismo flujo.
 
 ```sh
 bash sign.sh /ruta/binarios /ruta/portly.p12 /ruta/password /ruta/salida
