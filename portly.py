@@ -150,6 +150,8 @@ def launch(p,d):
     if mode=='script':
         check(cmd in scripts(p) and re.fullmatch(r'[\w.:/-]+',cmd))
         cmd='npm run '+cmd
+        if d.get('auto') and not (p/'node_modules').exists():
+            cmd='npm install && '+cmd
     elif mode=='install':
         cmd='npm install'
     else:
@@ -250,7 +252,10 @@ if __name__=='__main__':
     url=start()
     print('Portly · Mantén esta ventana abierta. Ctrl+C para salir.\n'+url,flush=True)
     try:
-        webbrowser.open(url)
+        if 'com.termux' in os.environ.get('PREFIX','') and shutil.which('termux-open-url'):
+            sp.run(['termux-open-url',url])
+        else:
+            webbrowser.open(url)
         while True: time.sleep(2)
     except KeyboardInterrupt:
         for p in list(jobs): stop(p)

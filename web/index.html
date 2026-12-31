@@ -8,7 +8,7 @@
 <section id="home">
 <article class="hero"><small>PORTLY &nbsp; / &nbsp; LOCALHOST</small><h2 id="summary">Tus proyectos</h2><p id="count"></p><button id="add">＋ Importar proyecto</button></article>
 <div class="bar"><h2>Mis proyectos</h2><input id="search" placeholder="Buscar proyecto"></div>
-<div id="cards"></div><p id="root"></p>
+<div id="cards"></div><button id="refresh">Actualizar proyectos</button><p id="root"></p>
 </section>
 <section id="files" hidden>
 <div class="bar"><button id="up">↑ Subir</button><strong id="crumb"></strong><input id="filter" placeholder="Buscar archivo"></div>
@@ -28,6 +28,13 @@
 <article><div class="grid"><label>Ejecutar<select id="mode"></select></label><label>Puerto · variable PORT<input type="number" id="port" placeholder="Automático"></label></div>
 <button id="run" class="primary">▷ Iniciar</button> <button id="restart">Reiniciar</button> <button id="stop">Detener</button> <a id="open" target="_blank" rel="noreferrer" hidden>Abrir ↗</a>
 <p id="status"></p></article>
+<div id="tools" hidden>
+<button data-cmd="git status --short --branch">Estado</button>
+<button data-cmd="git --no-pager diff --stat">Cambios</button>
+<button data-cmd="git branch -avv">Ramas</button>
+<button data-cmd="git --no-pager log -20 --oneline">Historial</button>
+<button data-cmd="git pull --ff-only">Actualizar rama</button>
+</div>
 <pre id="log"></pre>
 <form id="shell"><input id="cmd" autocomplete="off" placeholder="Comando local, por ejemplo git status"><button>Ejecutar</button></form>
 <p id="hint"></p>

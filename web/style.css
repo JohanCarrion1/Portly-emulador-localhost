@@ -36,3 +36,4 @@ nav button{flex-direction:column;font-size:12px;padding:7px 0;gap:3px}
 nav .active{background:none}main{padding:20px 14px 100px}h1{font-size:21px}h2{font-size:16px}
 article,.hero{padding:16px}button,a{padding:10px}.bar{gap:6px}.row{padding:10px;gap:6px}
 }
+#tools{margin-bottom:10px}#tools button{margin:0 4px 5px 0;font-size:13px}

@@ -52,12 +52,20 @@ function cards(){
     row.append(el('span',p.active?'●':'◇'),title,el('button','Archivos',()=>show('files',p.name)),
       el('button',p.active?'Ver':'▷ Iniciar',async()=>{
         await show('term',p.name);
-        if(!p.active)await run();
+        if(!p.active)await run(false,false,true);
       }));
     $('cards').append(row);
   }
 }
 $('search').oninput=cards;
+$('refresh').onclick=refresh;
+for(const b of document.querySelectorAll('[data-cmd]')){
+  b.onclick=()=>{
+    if(b.dataset.cmd.startsWith('git pull')&&!confirm('¿Actualizar la rama local desde su remoto?'))return;
+    $('cmd').value=b.dataset.cmd;
+    return run(true);
+  };
+}
 $('project').onchange=()=>show(tab,$('project').value);
 $('add').onclick=()=>show('git');
 async function show(next,selected=name){
@@ -75,6 +83,7 @@ async function show(next,selected=name){
   if(tab==='files')await browse('');
   if(tab==='term'){
     const scripts=projects.find(p=>p.name===name).scripts;
+    $('tools').hidden=mobile||!projects.find(p=>p.name===name).git;
     const choices=[new Option('Sitio estático','static')];
     if(!mobile){
       choices.push(new Option('npm install','install'),...scripts.map(s=>new Option('npm run '+s,'script:'+s)));
@@ -147,7 +156,7 @@ async function logs(){
   if(url)$('open').href=url[0];
 }
 const trusted=new Set();
-async function run(shell=false,restart=false){
+async function run(shell=false,restart=false,auto=false){
   const action=$('mode').value;
   const mode=shell?'shell':action.split(':')[0];
   const cmd=shell?$('cmd').value:action.slice(7);
@@ -156,7 +165,7 @@ async function run(shell=false,restart=false){
     trusted.add(name);
   }
   if(restart)await api('stop');
-  await api('run',{mode,cmd,port:$('port').value});
+  await api('run',{mode,cmd,auto,port:$('port').value});
   await logs();
 }
 $('run').onclick=()=>run();
