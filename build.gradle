@@ -1,0 +1,17 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+    id 'com.chaquo.python' version '16.1.0'
+}
+android {
+    namespace 'app.portly'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.portly'
+        minSdk 26
+        targetSdk 35
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionName '0.1.' + versionCode
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+}
+chaquopy { defaultConfig { version = "3.11" } }

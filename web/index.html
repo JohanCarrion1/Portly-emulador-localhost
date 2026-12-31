@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portly</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside><header><img src="icon.png" alt="">Portly</header><nav>
+<button data-tab="home">Inicio</button><button data-tab="files">Archivos</button><button data-tab="git">GitHub</button><button data-tab="term">Terminal</button>
+</nav><small id="platform"></small></aside>
+<main><div class="bar"><h1 id="heading">Inicio</h1><select id="project" aria-label="Proyecto"></select></div>
+<section id="home">
+<article class="hero"><small>PORTLY &nbsp; / &nbsp; LOCALHOST</small><h2 id="summary">Tus proyectos</h2><p id="count"></p><button id="add">＋ Importar proyecto</button></article>
+<div class="bar"><h2>Mis proyectos</h2><input id="search" placeholder="Buscar proyecto"></div>
+<div id="cards"></div><p id="root"></p>
+</section>
+<section id="files" hidden>
+<div class="bar"><button id="up">↑ Subir</button><strong id="crumb"></strong><input id="filter" placeholder="Buscar archivo"></div>
+<div id="tree"></div><div id="editor" hidden><textarea id="code" spellcheck="false"></textarea><button id="save">Guardar cambios</button></div>
+</section>
+<section id="git" hidden>
+<article><h2>Importar repositorio</h2>
+<label>Enlace de GitHub<input id="url" placeholder="https://github.com/usuario/proyecto"></label>
+<div class="grid"><label>Rama<input id="branch" placeholder="Predeterminada"></label><label>Nombre local<input id="alias" placeholder="Nombre del repositorio"></label></div>
+<button class="primary" id="download">Descargar ZIP y abrir</button> <button id="clone">Clonar con Git</button><p id="progress"></p></article>
+<article><h2>Mis repositorios</h2><p>Token personal de GitHub con lectura de contenido. Solo se usa durante esta sesión.</p>
+<input id="token" type="password" autocomplete="off" placeholder="Token de acceso personal">
+<button id="connect">Conectar</button> <button id="forget">Desconectar</button>
+<div id="repos"></div><button id="more" hidden>Ver más</button></article>
+</section>
+<section id="term" hidden>
+<article><div class="grid"><label>Ejecutar<select id="mode"></select></label><label>Puerto · variable PORT<input type="number" id="port" placeholder="Automático"></label></div>
+<button id="run" class="primary">▷ Iniciar</button> <button id="restart">Reiniciar</button> <button id="stop">Detener</button> <a id="open" target="_blank" rel="noreferrer" hidden>Abrir ↗</a>
+<p id="status"></p></article>
+<pre id="log"></pre>
+<form id="shell"><input id="cmd" autocomplete="off" placeholder="Comando local, por ejemplo git status"><button>Ejecutar</button></form>
+<p id="hint"></p>
+</section>
+</main><div role="alert" id="error" hidden></div><script src="ui.js"></script></body></html>

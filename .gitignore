@@ -8,3 +8,4 @@ dist/
 *.spec
 __pycache__/
 .gradle/
+icon.ico
