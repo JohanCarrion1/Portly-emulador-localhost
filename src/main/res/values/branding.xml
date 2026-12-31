@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">Portly</string>
+    <color name="ocean">#0531DA</color>
+</resources>
