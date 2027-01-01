@@ -2,7 +2,7 @@ name: Descargas firmadas
 on:
   push:
     branches: [main]
-    paths: [VERSION, .github/workflows/release.yml]
+    paths: [VERSION]
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,17 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/checkout@v6
-        with:
-          ref: downloads
-          path: packages
       - name: Validar certificado y firmas
         run: |
           set -euo pipefail
           version=$(cat VERSION)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "TAG=v$version" >> "$GITHUB_ENV"
-          mv "packages/$version" out
+          mv "downloads/$version" out
           openssl x509 -in portly.crt -pubkey -noout > public.key
           sudo apt-get update -qq
           sudo apt-get install -y osslsigncode
